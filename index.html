@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>丸八百貨店｜滋賀県高島市朽木・昭和の木造洋館</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Kaisei+Decol:wght@400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Zen+Kurenaido&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1912;
+    --paper:#faf6ef;
+    --paper-2:#f2ecdf;
+    --wood:#2a241c;
+    --wood-2:#3a2f22;
+    --amber:#a87c4a;
+    --moss:#3c3a2a;
+    --rule:rgba(28,25,18,.14);
+    --rule-soft:rgba(28,25,18,.08);
+    --muted:rgba(28,25,18,.62);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Sans JP", system-ui, sans-serif;
+    font-weight:400;
+    font-size:15px;
+    line-height:1.9;
+    letter-spacing:.02em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  .serif{font-family:"Shippori Mincho","Kaisei Decol",serif;font-weight:500;letter-spacing:.04em}
+  .en{font-family:"Cormorant Garamond", serif;letter-spacing:.22em;text-transform:uppercase;font-weight:400}
+  .hand{font-family:"Zen Kurenaido", cursive;letter-spacing:.05em}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 48px}
+  .wrap-wide{max-width:1360px;margin:0 auto;padding:0 48px}
+
+  /* ---------- Top Announcement ---------- */
+  .anno{
+    border-bottom:1px solid var(--rule-soft);
+    background:var(--paper);
+    font-size:12px;
+    color:var(--muted);
+  }
+  .anno-inner{display:flex;align-items:center;justify-content:space-between;height:36px}
+  .anno-left{display:flex;align-items:center;gap:14px}
+  .anno-dot{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+  .anno-right{display:flex;gap:22px}
+  .anno-right a:hover{color:var(--ink)}
+
+  /* ---------- Header / Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,246,239,.92);
+    backdrop-filter:saturate(140%) blur(8px);
+    border-bottom:1px solid var(--rule-soft);
+  }
+  .nav{
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+    height:86px;gap:24px;
+  }
+  .brand{display:flex;align-items:center;gap:14px;justify-self:start}
+  .brand-mark{
+    width:46px;height:46px;border:1px solid var(--ink);border-radius:50%;
+    display:grid;place-items:center;font-family:"Shippori Mincho",serif;
+    font-size:22px;letter-spacing:0;line-height:1;
+  }
+  .brand-text{line-height:1.2}
+  .brand-text .jp{font-family:"Shippori Mincho",serif;font-size:18px;letter-spacing:.1em}
+  .brand-text .sub{font-family:"Cormorant Garamond",serif;font-size:10.5px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+
+  nav.main{display:flex;align-items:center;gap:26px;font-size:13px;justify-self:center}
+  nav.main a{position:relative;padding:8px 0;color:var(--ink);letter-spacing:.08em}
+  nav.main a.active::after,
+  nav.main a:hover::after{
+    content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--amber);
+  }
+  .nav-right{display:flex;align-items:center;gap:18px;justify-self:end;font-size:12px;color:var(--muted)}
+  .cart{
+    width:38px;height:38px;border:1px solid var(--rule);border-radius:50%;
+    display:grid;place-items:center;position:relative;color:var(--ink);
+  }
+  .cart .badge{
+    position:absolute;top:-4px;right:-4px;background:var(--amber);color:#fff;
+    font-size:10px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;
+    font-family:"Cormorant Garamond",serif;letter-spacing:0;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    height:min(820px, 92vh);
+    min-height:640px;
+    color:#f3ead9;
+    overflow:hidden;
+    background:var(--wood);
+  }
+  .hero-img{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(20,14,8,.35) 0%, rgba(20,14,8,.1) 40%, rgba(20,14,8,.75) 100%),
+      url('images/hero_main.jpg') center/cover no-repeat;
+  }
+  /* subtle wood grain + dusk overlay */
+  .hero-img::before{
+    content:"";position:absolute;inset:0;
+    background:
+      repeating-linear-gradient( 92deg,
+        rgba(255,255,255,.015) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient( 2deg,
+        rgba(0,0,0,.12) 0 2px, transparent 2px 9px);
+    mix-blend-mode:overlay;
+    opacity:.6;
+  }
+  /* illustrative dusk silhouette of the wooden building */
+  .hero-illus{
+    position:absolute;inset:auto 0 0 0;height:62%;
+    opacity:0;  /* 実写真に差替え済みなのでSVGイラストは非表示 */
+  }
+  .hero-scrim{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(20,14,8,.55) 0%, rgba(20,14,8,.15) 40%, rgba(20,14,8,.75) 100%);
+  }
+  .hero-inner{
+    position:relative;z-index:2;height:100%;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:0 64px 76px;
+    max-width:1360px;margin:0 auto;
+  }
+  .hero-en{
+    font-family:"Cormorant Garamond",serif;
+    font-size:12px;letter-spacing:.42em;text-transform:uppercase;
+    color:rgba(243,234,217,.78);
+    display:flex;align-items:center;gap:14px;margin-bottom:28px;
+  }
+  .hero-en::before{content:"";width:44px;height:1px;background:rgba(243,234,217,.5)}
+  .hero-h1{
+    font-family:"Shippori Mincho",serif;font-weight:500;
+    font-size:clamp(40px, 5.4vw, 76px);
+    line-height:1.35;letter-spacing:.06em;
+    margin:0 0 42px;
+    text-shadow:0 2px 30px rgba(0,0,0,.35);
+  }
+  .hero-h1 .accent{color:#e7c48c}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:14px;
+    padding:16px 26px;font-size:13px;letter-spacing:.14em;
+    border:1px solid currentColor;border-radius:2px;
+    transition:.25s ease;
+  }
+  .btn .arrow{width:22px;height:1px;background:currentColor;position:relative}
+  .btn .arrow::after{content:"";position:absolute;right:-1px;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+  .btn-ghost{color:#f3ead9;border-color:rgba(243,234,217,.6);background:transparent}
+  .btn-ghost:hover{background:rgba(243,234,217,.08)}
+  .btn-solid{background:#f3ead9;color:var(--wood);border-color:#f3ead9}
+  .btn-solid:hover{background:#fff}
+  .btn-dark{background:var(--ink);color:#f3ead9;border-color:var(--ink)}
+  .btn-dark:hover{background:#000}
+  .btn-line{color:var(--ink);border-color:var(--ink)}
+  .btn-line:hover{background:var(--ink);color:#f3ead9}
+
+  .hero-meta{
+    position:absolute;z-index:2;right:64px;bottom:76px;
+    writing-mode:vertical-rl;
+    font-family:"Cormorant Garamond",serif;font-size:11px;letter-spacing:.38em;
+    color:rgba(243,234,217,.6);
+    display:flex;align-items:center;gap:18px;
+  }
+  .hero-meta::before{content:"";width:1px;height:80px;background:rgba(243,234,217,.4)}
+
+  .hero-scroll{
+    position:absolute;z-index:2;left:64px;bottom:26px;
+    font-family:"Cormorant Garamond",serif;font-size:11px;letter-spacing:.38em;
+    color:rgba(243,234,217,.7);
+    display:flex;align-items:center;gap:10px;
+  }
+  .hero-scroll::after{content:"";width:36px;height:1px;background:rgba(243,234,217,.5);animation:pulse 2.6s infinite}
+  @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+  /* ---------- Section primitives ---------- */
+  section{padding:120px 0}
+  .sec-label{
+    display:flex;align-items:center;gap:16px;
+    font-family:"Cormorant Garamond",serif;
+    font-size:11.5px;letter-spacing:.4em;text-transform:uppercase;
+    color:var(--amber);
+    margin-bottom:22px;
+  }
+  .sec-label::before{content:"";width:40px;height:1px;background:var(--amber)}
+  .sec-h2{
+    font-family:"Shippori Mincho",serif;font-weight:500;
+    font-size:clamp(30px, 3.6vw, 46px);
+    line-height:1.5;letter-spacing:.06em;
+    margin:0 0 28px;
+  }
+  .sec-copy{max-width:560px;color:var(--ink);line-height:2.1;font-size:14.5px}
+  .sec-copy p + p{margin-top:1em}
+  .text-link{
+    display:inline-flex;align-items:center;gap:12px;
+    font-size:13px;letter-spacing:.14em;
+    border-bottom:1px solid var(--ink);padding-bottom:6px;
+  }
+  .text-link .arrow{width:26px;height:1px;background:currentColor;position:relative}
+  .text-link .arrow::after{content:"";position:absolute;right:-1px;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+  .text-link.amber{color:var(--amber);border-color:var(--amber)}
+
+  /* ---------- Image placeholders ---------- */
+  .ph{
+    position:relative;overflow:hidden;
+    background:
+      repeating-linear-gradient(45deg,
+        rgba(42,36,28,.06) 0 1px, transparent 1px 11px),
+      linear-gradient(160deg, #e8dfce 0%, #d9cdb5 100%);
+    color:var(--wood);
+  }
+  .ph::before{
+    content:attr(data-label);
+    position:absolute;inset:auto 0 14px 0;text-align:center;
+    font-family:"Cormorant Garamond",serif;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:rgba(42,36,28,.55);
+  }
+  .ph::after{
+    content:"";position:absolute;left:14px;top:14px;right:14px;bottom:14px;
+    border:1px solid rgba(42,36,28,.18);
+  }
+  .ph-dark{
+    background:
+      repeating-linear-gradient(45deg,
+        rgba(255,255,255,.04) 0 1px, transparent 1px 11px),
+      linear-gradient(160deg, #3a2f22 0%, #1e1811 100%);
+    color:#d9cdb5;
+  }
+  .ph-dark::after{border-color:rgba(217,205,181,.25)}
+  .ph-dark::before{color:rgba(217,205,181,.5)}
+
+  /* 画像が入っているphはラベル・枠線を非表示にする */
+  .ph[style*="background-image"]::before,
+  .ph[style*="background-image"]::after{ display:none }
+
+  /* ---------- INTRO / ABOUT ---------- */
+  .intro-head{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:end;margin-bottom:64px}
+  .intro-hand{
+    font-family:"Zen Kurenaido",cursive;font-size:16px;color:var(--amber);
+    display:flex;align-items:center;gap:14px;margin-top:12px;
+  }
+  .intro-hand svg{flex:0 0 auto}
+  .carousel{
+    display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:18px;
+  }
+  .carousel .ph{aspect-ratio:4/3}
+  .carousel .cap{
+    font-family:"Cormorant Garamond",serif;font-size:11px;letter-spacing:.3em;
+    color:var(--muted);margin-top:10px;text-transform:uppercase;
+  }
+  .carousel-nav{
+    display:flex;justify-content:space-between;align-items:center;margin-top:40px;
+    padding-top:22px;border-top:1px solid var(--rule);
+  }
+  .carousel-dots{display:flex;gap:10px}
+  .carousel-dots span{width:22px;height:1px;background:var(--rule)}
+  .carousel-dots span.on{background:var(--ink)}
+  .carousel-arrows{display:flex;gap:10px}
+  .carousel-arrows button{
+    width:42px;height:42px;border:1px solid var(--rule);background:transparent;border-radius:50%;
+    display:grid;place-items:center;cursor:pointer;color:var(--ink);
+  }
+  .carousel-arrows button:hover{background:var(--ink);color:var(--paper)}
+
+  /* ---------- PRODUCT ---------- */
+  .product{
+    background:var(--paper-2);
+  }
+  .product-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+  .product-visual{position:relative;aspect-ratio:5/6}
+  .product-visual .ph{position:absolute;inset:0}
+  .product-visual .tag{
+    position:absolute;top:22px;left:22px;z-index:2;
+    background:var(--paper);padding:8px 14px;font-family:"Cormorant Garamond",serif;
+    font-size:11px;letter-spacing:.32em;text-transform:uppercase;
+  }
+  .product-visual .seal{
+    position:absolute;right:-28px;bottom:-28px;z-index:2;
+    width:130px;height:130px;border-radius:50%;
+    background:var(--ink);color:var(--paper);
+    display:grid;place-items:center;text-align:center;
+    font-family:"Shippori Mincho",serif;font-size:13px;line-height:1.6;letter-spacing:.1em;
+    transform:rotate(-6deg);
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+  }
+  .product-visual .seal em{font-family:"Cormorant Garamond",serif;font-style:normal;letter-spacing:.3em;font-size:10px;color:var(--amber);display:block;margin-bottom:4px}
+
+  .product-list{margin:30px 0 34px;border-top:1px solid var(--rule)}
+  .product-list li{
+    list-style:none;display:grid;grid-template-columns:60px 1fr auto;gap:20px;align-items:center;
+    padding:18px 0;border-bottom:1px solid var(--rule);
+  }
+  .product-list .num{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--amber);letter-spacing:0}
+  .product-list .name{font-family:"Shippori Mincho",serif;font-size:16px;letter-spacing:.08em}
+  .product-list .price{font-family:"Cormorant Garamond",serif;font-size:15px;color:var(--muted);letter-spacing:.1em}
+
+  /* ---------- CAFE ---------- */
+  .cafe-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start}
+  .menu{border-top:1px solid var(--rule);margin-top:30px}
+  .menu-row{
+    display:grid;grid-template-columns:140px 1fr auto;gap:22px;align-items:baseline;
+    padding:22px 0;border-bottom:1px solid var(--rule);
+  }
+  .menu-row .label{
+    font-family:"Cormorant Garamond",serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber);
+  }
+  .menu-row .title{font-family:"Shippori Mincho",serif;font-size:18px;letter-spacing:.06em}
+  .menu-row .desc{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.8;max-width:420px}
+  .menu-row .hours{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.12em;color:var(--muted)}
+
+  .cafe-visual{position:relative;aspect-ratio:4/5}
+  .cafe-visual .ph{position:absolute;inset:0}
+  .cafe-visual .note{
+    position:absolute;left:-20px;bottom:40px;width:72%;
+    background:var(--paper);padding:24px 26px;
+    border:1px solid var(--rule);
+  }
+  .cafe-visual .note .hand{color:var(--amber);font-size:15px;line-height:1.7}
+  .cafe-visual .note .sig{
+    margin-top:10px;font-family:"Cormorant Garamond",serif;font-size:11px;letter-spacing:.3em;color:var(--muted);
+    text-transform:uppercase;
+  }
+
+  /* ---------- JOURNAL ---------- */
+  .journal-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;margin-bottom:56px}
+  .journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+  .j-card .ph{aspect-ratio:4/3;margin-bottom:22px}
+  .j-meta{
+    display:flex;gap:14px;align-items:center;
+    font-family:"Cormorant Garamond",serif;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);
+    margin-bottom:12px;
+  }
+  .j-meta .cat{color:var(--amber)}
+  .j-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--rule)}
+  .j-title{font-family:"Shippori Mincho",serif;font-size:20px;line-height:1.7;letter-spacing:.04em;margin:0 0 14px}
+  .j-excerpt{font-size:13px;color:var(--muted);line-height:1.9}
+
+  /* ---------- OEM BANNER ---------- */
+  .oem{
+    background:var(--wood);color:#f3ead9;
+    position:relative;overflow:hidden;
+    padding:110px 0;
+  }
+  .oem::before{
+    content:"";position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(92deg, rgba(255,255,255,.02) 0 1px, transparent 1px 4px),
+      radial-gradient(ellipse at 80% 30%, rgba(168,124,74,.28), transparent 55%);
+    pointer-events:none;
+  }
+  .oem-inner{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:center}
+  .oem-en{
+    font-family:"Cormorant Garamond",serif;font-size:11px;letter-spacing:.42em;
+    color:rgba(243,234,217,.6);text-transform:uppercase;margin-bottom:22px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .oem-en::before{content:"";width:40px;height:1px;background:rgba(243,234,217,.5)}
+  .oem h2{
+    font-family:"Shippori Mincho",serif;font-weight:500;
+    font-size:clamp(28px, 3vw, 42px);line-height:1.55;letter-spacing:.06em;margin:0 0 22px;
+  }
+  .oem p{color:rgba(243,234,217,.78);font-size:14px;line-height:2;max-width:520px;margin:0 0 32px}
+  .oem-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;border-top:1px solid rgba(243,234,217,.2);padding-top:28px;margin-top:42px}
+  .oem-stat .num{font-family:"Cormorant Garamond",serif;font-size:30px;color:#e7c48c;letter-spacing:.06em}
+  .oem-stat .lab{font-size:11.5px;color:rgba(243,234,217,.6);margin-top:6px;letter-spacing:.14em}
+  .oem-visual{aspect-ratio:4/5;position:relative}
+  .oem-visual .ph{position:absolute;inset:0}
+
+  /* ---------- INSTAGRAM ---------- */
+  .ig-head{display:grid;grid-template-columns:1fr auto;align-items:end;margin-bottom:40px}
+  .ig-handle{font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:.22em;color:var(--amber)}
+  .ig-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .ig-grid .ph{aspect-ratio:1/1}
+
+  /* ---------- ACCESS ---------- */
+  .access{background:var(--paper-2)}
+  .access-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:60px;align-items:stretch}
+  .map{
+    aspect-ratio:5/4;
+    background:
+      repeating-linear-gradient(0deg, rgba(42,36,28,.07) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, rgba(42,36,28,.07) 0 1px, transparent 1px 40px),
+      linear-gradient(160deg, #ece4d1, #d8cdb4);
+    position:relative;border:1px solid var(--rule);
+  }
+  .map .pin{
+    position:absolute;left:46%;top:48%;
+    width:44px;height:44px;border-radius:50% 50% 50% 0;
+    background:var(--ink);transform:rotate(-45deg);
+    display:grid;place-items:center;
+  }
+  .map .pin::after{
+    content:"";width:14px;height:14px;border-radius:50%;background:var(--amber);
+  }
+  .map .legend{
+    position:absolute;left:16px;top:16px;background:var(--paper);padding:10px 14px;
+    font-family:"Cormorant Garamond",serif;font-size:11px;letter-spacing:.3em;color:var(--muted);
+    text-transform:uppercase;border:1px solid var(--rule);
+  }
+  .map .road{
+    position:absolute;inset:auto 0 38% 0;height:2px;background:var(--amber);opacity:.4;
+  }
+  .map .road-label{
+    position:absolute;left:40px;bottom:calc(38% + 8px);
+    font-family:"Shippori Mincho",serif;font-size:12px;color:var(--muted);letter-spacing:.14em;
+  }
+
+  .access-info dl{margin:0;padding:0}
+  .access-info .row{
+    display:grid;grid-template-columns:120px 1fr;gap:20px;padding:20px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .access-info dt{
+    font-family:"Cormorant Garamond",serif;font-size:11px;letter-spacing:.3em;color:var(--amber);text-transform:uppercase;
+  }
+  .access-info dd{margin:0;font-size:14px;line-height:1.9}
+  .access-info dd small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+  .access-info .title-jp{font-family:"Shippori Mincho",serif;font-size:28px;letter-spacing:.08em;margin:0 0 6px}
+  .access-info .title-en{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase;margin-bottom:28px}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:#d9cdb5;padding:88px 0 36px}
+  .foot-top{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:60px;padding-bottom:56px;border-bottom:1px solid rgba(217,205,181,.14)}
+  .foot-brand .brand-mark{border-color:#d9cdb5;color:#d9cdb5}
+  .foot-brand .brand-text .sub{color:rgba(217,205,181,.5)}
+  .foot-brand p{font-size:13px;color:rgba(217,205,181,.7);line-height:2;margin-top:22px}
+  .foot-col h4{
+    font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.3em;
+    color:var(--amber);text-transform:uppercase;margin:0 0 22px;font-weight:400;
+  }
+  .foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .foot-col a{font-size:13px;color:rgba(217,205,181,.82);letter-spacing:.06em}
+  .foot-col a:hover{color:#fff}
+  .foot-bottom{
+    display:flex;justify-content:space-between;align-items:center;padding-top:28px;
+    font-family:"Cormorant Garamond",serif;font-size:11.5px;letter-spacing:.3em;color:rgba(217,205,181,.55);text-transform:uppercase;
+  }
+  .foot-sns{display:flex;gap:14px}
+  .foot-sns a{
+    width:34px;height:34px;border:1px solid rgba(217,205,181,.25);border-radius:50%;
+    display:grid;place-items:center;
+  }
+
+  /* ---------- Tweaks Panel ---------- */
+  #tweaks{
+    position:fixed;right:20px;bottom:20px;z-index:999;
+    background:var(--paper);border:1px solid var(--rule);
+    padding:18px 20px;width:280px;
+    box-shadow:0 20px 50px rgba(0,0,0,.12);
+    display:none !important;
+    font-size:12px;
+  }
+  #tweaks.on{display:block}
+  #tweaks h5{margin:0 0 14px;font-family:"Cormorant Garamond",serif;font-size:11px;letter-spacing:.3em;color:var(--amber);text-transform:uppercase;font-weight:400}
+  #tweaks .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px dashed var(--rule)}
+  #tweaks .row:last-child{border:none}
+  #tweaks .swatches{display:flex;gap:6px}
+  #tweaks .sw{width:22px;height:22px;border-radius:50%;cursor:pointer;border:1px solid var(--rule)}
+  #tweaks .sw.active{box-shadow:0 0 0 2px var(--ink)}
+  #tweaks select,#tweaks label input{font-size:12px}
+
+  /* ---------- small SVG squiggle ---------- */
+  .squiggle{display:block;color:var(--amber)}
+
+  @media (max-width:980px){
+    .wrap,.wrap-wide{padding:0 24px}
+    nav.main{display:none}
+    .nav{grid-template-columns:1fr auto;height:72px}
+    section{padding:80px 0}
+    .hero-inner{padding:0 24px 48px}
+    .hero-meta,.hero-scroll{display:none}
+    .intro-head,.product-grid,.cafe-grid,.oem-inner,.access-grid,.journal-head{grid-template-columns:1fr;gap:40px}
+    .carousel{grid-template-columns:1fr 1fr;gap:12px}
+    .journal-grid{grid-template-columns:1fr}
+    .ig-grid{grid-template-columns:repeat(3,1fr)}
+    .foot-top{grid-template-columns:1fr 1fr;gap:36px}
+    .access-info .row{grid-template-columns:90px 1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- Top announcement -->
+<div class="anno">
+  <div class="wrap anno-inner">
+    <div class="anno-left"><span class="anno-dot"></span><span>2026.04.26 — 春の発酵フェアを開催します。朽木の新緑と共に。</span></div>
+    <div class="anno-right">
+      <a href="#">English</a>
+      <a href="#">お問い合わせ</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <div class="brand-mark serif">八</div>
+      <div class="brand-text">
+        <div class="jp">丸八百貨店</div>
+        <div class="sub">Maruhachi Dept. Store · est. 1933</div>
+      </div>
+    </a>
+    <nav class="main">
+      <a href="#" class="active">トップ</a>
+      <a href="#about">丸八百貨店について</a>
+      <a href="#cafe">喫茶メニュー</a>
+      <a href="#">イベント</a>
+      <a href="#access">アクセス・施設案内</a>
+      <a href="#journal">発酵ブログ</a>
+      <a href="#oem">OEM/ODM</a>
+    </nav>
+    <div class="nav-right">
+      <span class="en" style="font-size:10.5px">JP / EN</span>
+      <a href="#" class="cart" aria-label="カート">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 5h2l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="21" r="1.2"/><circle cx="18" cy="21" r="1.2"/></svg>
+        <span class="badge">2</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-img" aria-hidden="true"></div>
+  <!-- illustrative silhouette of wooden western-style building at dusk -->
+  <svg class="hero-illus" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="bg1" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#2a2018"/>
+        <stop offset="1" stop-color="#0d0905"/>
+      </linearGradient>
+    </defs>
+    <!-- ground -->
+    <rect x="0" y="420" width="1440" height="80" fill="#0b0805"/>
+    <!-- distant hills -->
+    <path d="M0 380 L120 340 L240 360 L380 330 L520 355 L680 320 L820 345 L980 330 L1140 360 L1280 340 L1440 370 L1440 430 L0 430 Z" fill="#1a1410" opacity=".9"/>
+    <!-- wooden building block (simple rectilinear) -->
+    <g transform="translate(420 150)">
+      <rect x="0" y="80" width="600" height="260" fill="url(#bg1)"/>
+      <!-- second floor windows -->
+      <g fill="#c89a5d" opacity=".78">
+        <rect x="40" y="120" width="48" height="70"/>
+        <rect x="120" y="120" width="48" height="70"/>
+        <rect x="200" y="120" width="48" height="70"/>
+        <rect x="280" y="120" width="48" height="70"/>
+        <rect x="360" y="120" width="48" height="70"/>
+        <rect x="440" y="120" width="48" height="70"/>
+        <rect x="520" y="120" width="48" height="70"/>
+      </g>
+      <!-- first floor -->
+      <g fill="#a87c4a" opacity=".55">
+        <rect x="40" y="220" width="90" height="110"/>
+        <rect x="160" y="220" width="90" height="110"/>
+        <rect x="280" y="220" width="90" height="110"/>
+        <rect x="400" y="220" width="90" height="110"/>
+        <rect x="520" y="220" width="50" height="110"/>
+      </g>
+      <!-- roof gables -->
+      <path d="M0 80 L300 0 L600 80 Z" fill="#140e08"/>
+      <path d="M40 80 L300 40 L560 80 Z" fill="#1a120a"/>
+      <!-- chimney -->
+      <rect x="480" y="20" width="30" height="60" fill="#0c0804"/>
+      <!-- signboard -->
+      <rect x="240" y="88" width="120" height="28" fill="#1c1912" stroke="#a87c4a" stroke-width=".6"/>
+    </g>
+    <!-- foreground trees -->
+    <g opacity=".85" fill="#0a0604">
+      <path d="M80 360 Q90 300 110 360 Z"/>
+      <path d="M160 370 Q175 290 200 370 Z"/>
+      <path d="M1280 360 Q1300 280 1330 360 Z"/>
+      <path d="M1360 370 Q1380 310 1400 370 Z"/>
+    </g>
+    <!-- street lantern glow -->
+    <circle cx="270" cy="330" r="60" fill="#a87c4a" opacity=".2"/>
+    <circle cx="1170" cy="320" r="48" fill="#a87c4a" opacity=".18"/>
+  </svg>
+  <div class="hero-scrim"></div>
+
+  <div class="hero-inner">
+    <div class="hero-en">Maruhachi Department Store · Takashima Kutsuki</div>
+    <h1 class="hero-h1">昭和の木造洋館で、<br>発酵の味に<span class="accent">出会う。</span></h1>
+    <div class="hero-ctas">
+      <a href="#cafe" class="btn btn-ghost">喫茶メニューを見る <span class="arrow"></span></a>
+      <a href="#product" class="btn btn-solid">オンラインで買う <span class="arrow"></span></a>
+    </div>
+  </div>
+
+  <div class="hero-meta">
+    <span>EST. 1933 · KUTSUKI</span>
+    <span style="writing-mode:horizontal-tb">国登録<br>有形文化財</span>
+  </div>
+  <div class="hero-scroll">SCROLL</div>
+</section>
+
+<!-- INTRO / ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="intro-head">
+      <div>
+        <div class="sec-label">About Maruhachi — 丸八百貨店について</div>
+        <h2 class="sec-h2">鯖街道沿いにある、<br>昭和の木造洋館。</h2>
+        <div class="intro-hand">
+          <svg class="squiggle" width="60" height="12" viewBox="0 0 60 12"><path d="M0 6 Q8 0 16 6 T32 6 T48 6 T60 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          古きを守り、新しきを醸す。
+        </div>
+      </div>
+      <div class="sec-copy">
+        <p>滋賀県高島市朽木、昭和初期に建てられた木造洋館。鯖街道が通り、人と物が行き交った集落の交差点で、長く地域の方々に守られてきました。</p>
+        <p>いま、この建物は発酵の味と共に、また新しい時間を刻みはじめています。喫茶で一杯の珈琲を、朽木の台所で生まれたドレッシングを、訪れる人の日常へ。</p>
+        <a href="#" class="text-link" style="margin-top:18px">丸八百貨店について <span class="arrow"></span></a>
+      </div>
+    </div>
+
+    <div class="carousel">
+      <div>
+        <div class="ph" data-label="Facade / Dusk" style="background-image:url('images/about_1_facade.jpg');background-size:cover;background-position:center"></div>
+        <div class="cap">01 — Wooden western-style facade</div>
+      </div>
+      <div>
+        <div class="ph" data-label="Interior / Light" style="background-image:url('images/about_2_interior.jpg');background-size:cover;background-position:center"></div>
+        <div class="cap">02 — Morning light in the parlour</div>
+      </div>
+      <div>
+        <div class="ph" data-label="Street / Saba-kaidō" style="background-image:url('images/about_3_sabakaido.jpg');background-size:cover;background-position:center"></div>
+        <div class="cap">03 — Saba kaidō, the old road</div>
+      </div>
+    </div>
+    <div class="carousel-nav">
+      <div class="carousel-dots"><span class="on"></span><span></span><span></span><span></span></div>
+      <div class="carousel-arrows">
+        <button aria-label="prev"><svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M5 1 L1 5 L5 9 M1 5 H14"/></svg></button>
+        <button aria-label="next"><svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M9 1 L13 5 L9 9 M13 5 H0"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section class="product" id="product">
+  <div class="wrap">
+    <div class="product-grid">
+      <div class="product-visual">
+        <div class="ph" data-label="Bottle · Studio shot" style="background-image:url('images/product_bottle.jpg');background-size:cover;background-position:center"></div>
+        <div class="tag">Since 2024</div>
+        <div class="seal"><div><em>Maruhachi</em>発酵<br>ドレッシング</div></div>
+      </div>
+      <div>
+        <div class="sec-label">Fermented Dressing — 発酵ドレッシング</div>
+        <h2 class="sec-h2">地域の台所から、<br>全国の日常へ。</h2>
+        <div class="sec-copy">
+          <p>発酵の街・高島で生まれた、日常に寄り添う味。玉ねぎ、米麹、地場の野菜——朽木の水と時間が育てた発酵の力を、一本のボトルに閉じ込めました。</p>
+        </div>
+        <ul class="product-list">
+          <li><span class="num">01</span><div><div class="name">玉ねぎ麹ドレッシング</div><small style="color:var(--muted);font-size:12px">野菜にも、肉料理にも。定番の一本</small></div><span class="price">¥ 1,480</span></li>
+          <li><span class="num">02</span><div><div class="name">発酵トマト・バルサミコ</div><small style="color:var(--muted);font-size:12px">カプレーゼや白身魚のマリネに</small></div><span class="price">¥ 1,680</span></li>
+          <li><span class="num">03</span><div><div class="name">へしこアンチョビ・ガーリック</div><small style="color:var(--muted);font-size:12px">鯖街道の味を、イタリアンへ</small></div><span class="price">¥ 1,880</span></li>
+        </ul>
+        <a href="#" class="btn btn-dark">オンラインで購入する <span class="arrow"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAFE -->
+<section id="cafe">
+  <div class="wrap">
+    <div class="cafe-grid">
+      <div>
+        <div class="sec-label">Maruhachi Cafe — 丸八喫茶</div>
+        <h2 class="sec-h2">丸八喫茶</h2>
+        <div class="sec-copy">
+          <p>二階の窓から差し込む朝の光、ネルドリップで一杯ずつ淹れる珈琲、朽木の畑から届く季節のひと皿。ゆっくりと流れる時間をお愉しみください。</p>
+        </div>
+        <div class="menu">
+          <div class="menu-row">
+            <div class="label">Morning</div>
+            <div><div class="title">朝の発酵プレート</div><div class="desc">自家製サワードゥと発酵バター、季節の小鉢、スープ。</div></div>
+            <div class="hours">08:00 — 11:00</div>
+          </div>
+          <div class="menu-row">
+            <div class="label">Lunch</div>
+            <div><div class="title">朽木の台所定食</div><div class="desc">発酵調味料と地野菜を使う、日替わりの一汁三菜。</div></div>
+            <div class="hours">11:30 — 14:00</div>
+          </div>
+          <div class="menu-row">
+            <div class="label">Cafe Time</div>
+            <div><div class="title">季節の和菓子と甘味</div><div class="desc">近江の餡、発酵あんこ、米粉のシフォンなど。</div></div>
+            <div class="hours">14:00 — 17:00</div>
+          </div>
+          <div class="menu-row">
+            <div class="label">Coffee</div>
+            <div><div class="title">ネルドリップ珈琲</div><div class="desc">深煎りのブレンドを、ゆっくりと。お代わり半額。</div></div>
+            <div class="hours">all day</div>
+          </div>
+        </div>
+        <a href="#" class="text-link amber" style="margin-top:34px">メニューを見る <span class="arrow"></span></a>
+      </div>
+      <div class="cafe-visual">
+        <div class="ph" data-label="Cafe · Window seat" style="background-image:url('images/cafe_window.jpg');background-size:cover;background-position:center"></div>
+        <div class="note">
+          <div class="hand">「陽の差す二階の席が、<br>　いちばん人気なんです。」</div>
+          <div class="sig">— Staff’s note</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section id="journal" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="journal-head">
+      <div>
+        <div class="sec-label">Hakkou Journal — 発酵ブログ</div>
+        <h2 class="sec-h2" style="margin:0">発酵の時間を、言葉で。</h2>
+      </div>
+      <a href="#" class="text-link">すべての記事を見る <span class="arrow"></span></a>
+    </div>
+    <div class="journal-grid">
+      <article class="j-card">
+        <div class="ph" data-label="Journal 01" style="background-image:url('images/journal_1.jpg');background-size:cover;background-position:center"></div>
+        <div class="j-meta"><span class="cat">Fermentation</span><span class="dot"></span><span>2026.04.12</span></div>
+        <h3 class="j-title">米麹を育てる、三日間の台所の記録。</h3>
+        <p class="j-excerpt">春の柔らかな気温は、麹菌にとって心地よい季節。朽木の水と近江の米から——。</p>
+      </article>
+      <article class="j-card">
+        <div class="ph" data-label="Journal 02" style="background-image:url('images/journal_2.jpg');background-size:cover;background-position:center"></div>
+        <div class="j-meta"><span class="cat">Local</span><span class="dot"></span><span>2026.03.28</span></div>
+        <h3 class="j-title">鯖街道を歩く。朽木から小浜へ、塩の道。</h3>
+        <p class="j-excerpt">かつて若狭の塩と鯖が京へ運ばれた道。いまも街道には、その名残が点在しています。</p>
+      </article>
+      <article class="j-card">
+        <div class="ph" data-label="Journal 03" style="background-image:url('images/journal_3.jpg');background-size:cover;background-position:center"></div>
+        <div class="j-meta"><span class="cat">Recipe</span><span class="dot"></span><span>2026.03.15</span></div>
+        <h3 class="j-title">へしこと春野菜、簡単ペペロンチーノ。</h3>
+        <p class="j-excerpt">発酵させた鯖の旨み。ひとかけで、いつものパスタが驚くほど深い味わいに。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- OEM -->
+<section class="oem" id="oem" style="padding:0">
+  <div class="wrap oem-inner" style="padding-top:110px;padding-bottom:110px">
+    <div>
+      <div class="oem-en">OEM / ODM — 発酵商品の受託製造</div>
+      <h2>発酵商品のOEM・ODM製造、<br>承ります。</h2>
+      <p>発酵ドレッシング、発酵ソース、へしこ等——高島で育まれた発酵の技術を、貴店のブランドに合わせて。小ロットから量産まで、レシピ開発・デザイン・物流までワンストップでご相談いただけます。</p>
+      <a href="#" class="btn btn-ghost" style="color:#f3ead9;border-color:rgba(243,234,217,.8)">詳しく見る <span class="arrow"></span></a>
+      <div class="oem-stats">
+        <div class="oem-stat"><div class="num">120+</div><div class="lab">レシピ開発実績</div></div>
+        <div class="oem-stat"><div class="num">50</div><div class="lab">最小ロット / 本</div></div>
+        <div class="oem-stat"><div class="num">93</div><div class="lab">発酵の街・高島</div></div>
+      </div>
+    </div>
+    <div class="oem-visual">
+      <div class="ph ph-dark" data-label="Factory · Koji room" style="background-image:url('images/oem_kitchen.jpg');background-size:cover;background-position:center"></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section>
+  <div class="wrap-wide">
+    <div class="ig-head">
+      <div>
+        <div class="sec-label">Instagram</div>
+        <h2 class="sec-h2" style="margin:0">日々の、丸八。</h2>
+      </div>
+      <div class="ig-handle">@maruhachi_kutsuki</div>
+    </div>
+    <div class="ig-grid">
+      <div class="ph" data-label="post 01" style="background-image:url('images/ig_1.jpg');background-size:cover;background-position:center"></div>
+      <div class="ph" data-label="post 02" style="background-image:url('images/ig_2.jpg');background-size:cover;background-position:center"></div>
+      <div class="ph" data-label="post 03" style="background-image:url('images/ig_3.jpg');background-size:cover;background-position:center"></div>
+      <div class="ph" data-label="post 04" style="background-image:url('images/ig_4.jpg');background-size:cover;background-position:center"></div>
+      <div class="ph" data-label="post 05" style="background-image:url('images/ig_5.jpg');background-size:cover;background-position:center"></div>
+      <div class="ph" data-label="post 06" style="background-image:url('images/ig_6.jpg');background-size:cover;background-position:center"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section class="access" id="access">
+  <div class="wrap">
+    <div class="access-grid">
+      <div class="map" aria-label="map placeholder">
+        <div class="legend">Google Maps · placeholder</div>
+        <div class="road"></div>
+        <div class="road-label">鯖街道 / Route 367</div>
+        <div class="pin"></div>
+      </div>
+      <div class="access-info">
+        <div class="sec-label">Access & Facility — アクセス・施設案内</div>
+        <div class="title-en">Come, sit, taste the time.</div>
+        <h3 class="title-jp">朽木の木造洋館へ。</h3>
+        <dl>
+          <div class="row"><dt>Address</dt><dd>〒520-1401<br>滋賀県高島市朽木市場838<small>JR湖西線 安曇川駅よりバス約40分</small></dd></div>
+          <div class="row"><dt>Tel</dt><dd>0740-38-3711<small>営業時間内のみ受付</small></dd></div>
+          <div class="row"><dt>Hours</dt><dd>喫茶 10:00 — 17:00<br>物販 10:00 — 18:00<small>定休日：火曜日・年末年始</small></dd></div>
+          <div class="row"><dt>Parking</dt><dd>駐車場 3箇所 · 合計15台<small>大型バスは要ご相談</small></dd></div>
+        </dl>
+        <div style="display:flex;gap:12px;margin-top:30px;flex-wrap:wrap">
+          <a href="#" class="btn btn-line">ルートを見る <span class="arrow"></span></a>
+          <a href="#" class="btn btn-line">施設案内 <span class="arrow"></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#" style="color:#d9cdb5">
+          <div class="brand-mark serif">八</div>
+          <div class="brand-text">
+            <div class="jp">丸八百貨店</div>
+            <div class="sub">Maruhachi Dept. Store</div>
+          </div>
+        </a>
+        <p>〒520-1401 滋賀県高島市朽木市場838<br>Tel. 0740-38-3711<br>営業時間 10:00 — 18:00 / 定休日 火曜・年末年始</p>
+      </div>
+      <div class="foot-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">丸八百貨店について</a></li>
+          <li><a href="#">建物の歴史</a></li>
+          <li><a href="#">イベント</a></li>
+          <li><a href="#">アクセス・施設案内</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Shop & Cafe</h4>
+        <ul>
+          <li><a href="#">喫茶メニュー</a></li>
+          <li><a href="#">発酵ドレッシング</a></li>
+          <li><a href="#">ギフト</a></li>
+          <li><a href="#">OEM / ODM</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#">発酵ブログ</a></li>
+          <li><a href="#">特定商取引法</a></li>
+          <li><a href="#">プライバシーポリシー</a></li>
+          <li><a href="#">お問い合わせ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Maruhachi Dept. Store · Takashima Kutsuki</span>
+      <div class="foot-sns">
+        <a href="#" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="X"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3h3l-7.5 8.6L21 21h-6.6l-5.2-6.3L3 21H0l8-9.2L0 3h6.8l4.7 5.8L17 3z"/></svg></a>
+        <a href="#" aria-label="Note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8v8M8 8l8 8M16 8v8"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Tweaks -->
+<div id="tweaks">
+  <h5>Tweaks</h5>
+  <div class="row">
+    <span>アクセント</span>
+    <div class="swatches">
+      <div class="sw active" data-accent="#a87c4a" style="background:#a87c4a"></div>
+      <div class="sw" data-accent="#3c3a2a" style="background:#3c3a2a"></div>
+      <div class="sw" data-accent="#8a4a2a" style="background:#8a4a2a"></div>
+      <div class="sw" data-accent="#4a6a3a" style="background:#4a6a3a"></div>
+    </div>
+  </div>
+  <div class="row">
+    <span>見出し書体</span>
+    <select id="tw-font">
+      <option value="Shippori Mincho">Shippori Mincho</option>
+      <option value="Kaisei Decol">Kaisei Decol</option>
+    </select>
+  </div>
+  <div class="row">
+    <span>手描き風アクセント</span>
+    <label><input type="checkbox" id="tw-hand" checked> 表示</label>
+  </div>
+  <div class="row">
+    <span>背景トーン</span>
+    <select id="tw-bg">
+      <option value="#faf6ef">Off-white</option>
+      <option value="#f5eddd">Warm cream</option>
+      <option value="#ece4d1">Aged paper</option>
+    </select>
+  </div>
+</div>
+
+<script>
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accent": "#a87c4a",
+    "headingFont": "Shippori Mincho",
+    "showHand": true,
+    "paper": "#faf6ef"
+  }/*EDITMODE-END*/;
+
+  const panel = document.getElementById('tweaks');
+  const apply = (v) => {
+    document.documentElement.style.setProperty('--amber', v.accent);
+    document.querySelectorAll('.serif,.sec-h2,.hero-h1,.j-title,.title-jp,.menu-row .title').forEach(el=>{
+      el.style.fontFamily = `"${v.headingFont}", serif`;
+    });
+    document.querySelectorAll('.intro-hand, .cafe-visual .note .hand').forEach(el=>{
+      el.style.display = v.showHand ? '' : 'none';
+    });
+    document.body.style.background = v.paper;
+    document.querySelectorAll('.sw').forEach(s=>s.classList.toggle('active', s.dataset.accent===v.accent));
+  };
+  let state = {...TWEAK_DEFAULTS};
+  apply(state);
+
+  window.addEventListener('message', (e)=>{
+    if(!e.data || typeof e.data !== 'object') return;
+    if(e.data.type==='__activate_edit_mode') panel.classList.add('on');
+    if(e.data.type==='__deactivate_edit_mode') panel.classList.remove('on');
+  });
+  try{ window.parent.postMessage({type:'__edit_mode_available'},'*'); }catch(e){}
+
+  const update = (patch) => {
+    state = {...state, ...patch};
+    apply(state);
+    try{ window.parent.postMessage({type:'__edit_mode_set_keys', edits:patch},'*'); }catch(e){}
+  };
+  panel.querySelectorAll('.sw').forEach(s=>s.addEventListener('click', ()=>update({accent:s.dataset.accent})));
+  document.getElementById('tw-font').addEventListener('change', e=>update({headingFont:e.target.value}));
+  document.getElementById('tw-hand').addEventListener('change', e=>update({showHand:e.target.checked}));
+  document.getElementById('tw-bg').addEventListener('change', e=>update({paper:e.target.value}));
+</script>
+
+</body>
+</html>
