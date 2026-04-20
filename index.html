@@ -389,32 +389,14 @@
   .access-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:60px;align-items:stretch}
   .map{
     aspect-ratio:5/4;
-    background:
-      repeating-linear-gradient(0deg, rgba(42,36,28,.07) 0 1px, transparent 1px 40px),
-      repeating-linear-gradient(90deg, rgba(42,36,28,.07) 0 1px, transparent 1px 40px),
-      linear-gradient(160deg, #ece4d1, #d8cdb4);
-    position:relative;border:1px solid var(--rule);
+    position:relative;
+    border:1px solid var(--rule);
+    overflow:hidden;
+    background:#ece4d1;
   }
-  .map .pin{
-    position:absolute;left:46%;top:48%;
-    width:44px;height:44px;border-radius:50% 50% 50% 0;
-    background:var(--ink);transform:rotate(-45deg);
-    display:grid;place-items:center;
-  }
-  .map .pin::after{
-    content:"";width:14px;height:14px;border-radius:50%;background:var(--amber);
-  }
-  .map .legend{
-    position:absolute;left:16px;top:16px;background:var(--paper);padding:10px 14px;
-    font-family:"Cormorant Garamond",serif;font-size:11px;letter-spacing:.3em;color:var(--muted);
-    text-transform:uppercase;border:1px solid var(--rule);
-  }
-  .map .road{
-    position:absolute;inset:auto 0 38% 0;height:2px;background:var(--amber);opacity:.4;
-  }
-  .map .road-label{
-    position:absolute;left:40px;bottom:calc(38% + 8px);
-    font-family:"Shippori Mincho",serif;font-size:12px;color:var(--muted);letter-spacing:.14em;
+  .map iframe{
+    position:absolute;inset:0;width:100%;height:100%;
+    filter:saturate(.82) contrast(.96);
   }
 
   .access-info dl{margin:0;padding:0}
@@ -798,11 +780,16 @@
 <section class="access" id="access">
   <div class="wrap">
     <div class="access-grid">
-      <div class="map" aria-label="map placeholder">
-        <div class="legend">Google Maps · placeholder</div>
-        <div class="road"></div>
-        <div class="road-label">鯖街道 / Route 367</div>
-        <div class="pin"></div>
+      <div class="map" aria-label="Google Map - 丸八百貨店">
+        <iframe
+          src="https://www.google.com/maps?q=%E4%B8%B8%E5%85%AB%E7%99%BE%E8%B2%A8%E5%BA%97+%E6%BB%8B%E8%B3%80%E7%9C%8C%E9%AB%98%E5%B3%B6%E5%B8%82%E6%9C%BD%E6%9C%A8%E5%B8%82%E5%A0%B4838&output=embed"
+          width="100%"
+          height="100%"
+          style="border:0;display:block"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+          title="丸八百貨店 地図"></iframe>
       </div>
       <div class="access-info">
         <div class="sec-label">Access & Facility — アクセス・施設案内</div>
@@ -815,7 +802,7 @@
           <div class="row"><dt>Parking</dt><dd>駐車場 3箇所 · 合計15台<small>大型バスは要ご相談</small></dd></div>
         </dl>
         <div style="display:flex;gap:12px;margin-top:30px;flex-wrap:wrap">
-          <a href="#" class="btn btn-line">ルートを見る <span class="arrow"></span></a>
+          <a href="https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E5%85%AB%E7%99%BE%E8%B2%A8%E5%BA%97+%E6%BB%8B%E8%B3%80%E7%9C%8C%E9%AB%98%E5%B3%B6%E5%B8%82%E6%9C%BD%E6%9C%A8%E5%B8%82%E5%A0%B4838" target="_blank" rel="noopener" class="btn btn-line">ルートを見る <span class="arrow"></span></a>
           <a href="#" class="btn btn-line">施設案内 <span class="arrow"></span></a>
         </div>
       </div>
